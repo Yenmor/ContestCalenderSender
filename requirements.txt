@@ -1,0 +1,8 @@
+APScheduler==3.10.4
+beautifulsoup4==4.12.3
+google-api-python-client==2.151.0
+google-auth==2.35.0
+google-auth-oauthlib==1.2.1
+python-dateutil==2.9.0.post0
+requests==2.32.3
+tzdata==2024.2

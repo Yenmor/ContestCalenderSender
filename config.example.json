@@ -1,0 +1,74 @@
+{
+  "app": {
+    "database_path": "data/contest_calendar.sqlite3",
+    "default_timezone": "Asia/Shanghai",
+    "lookahead_days": 90,
+    "run_interval_minutes": 360,
+    "request_timeout_seconds": 20,
+    "user_agent": "contest-calendar/0.1",
+    "auto_sync_enabled": true
+  },
+  "calendar": {
+    "provider": "google",
+    "enabled": false,
+    "dry_run": true,
+    "calendar_id": "primary",
+    "credentials_file": "secrets/google_oauth_client.json",
+    "token_file": "secrets/google_token.json",
+    "scopes": [
+      "https://www.googleapis.com/auth/calendar.events"
+    ],
+    "event_prefix": "[Contest] ",
+    "reminders": {
+      "useDefault": false,
+      "overrides": [
+        {
+          "method": "popup",
+          "minutes": 60
+        },
+        {
+          "method": "popup",
+          "minutes": 1440
+        }
+      ]
+    }
+  },
+  "platforms": [
+    {
+      "name": "ctftime",
+      "enabled": true,
+      "tags": [
+        "ctf"
+      ],
+      "options": {
+        "limit": 100,
+        "url": "https://ctftime.org/api/v1/events/"
+      }
+    },
+    {
+      "name": "codeforces",
+      "enabled": true,
+      "tags": [
+        "algorithm"
+      ],
+      "options": {
+        "include_gym": false,
+        "url": "https://codeforces.com/api/contest.list"
+      }
+    },
+    {
+      "name": "atcoder",
+      "enabled": true,
+      "tags": [
+        "algorithm"
+      ],
+      "options": {
+        "url": "https://atcoder.jp/contests/?lang=en",
+        "table_ids": [
+          "contest-table-upcoming",
+          "contest-table-active"
+        ]
+      }
+    }
+  ]
+}

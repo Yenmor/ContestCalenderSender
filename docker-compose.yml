@@ -1,0 +1,13 @@
+services:
+  contest-calendar:
+    build: .
+    container_name: contest-calendar
+    restart: unless-stopped
+    ports:
+      - "8090:8080"
+    volumes:
+      - ./config:/app/config
+      - ./data:/app/data
+      - ./secrets:/app/secrets
+    environment:
+      - TZ=Asia/Shanghai

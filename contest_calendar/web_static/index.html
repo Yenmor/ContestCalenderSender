@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contest Calendar Config</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Contest Calendar</h1>
+        <p>CTF 与算法竞赛日历同步配置</p>
+      </div>
+      <div class="actions">
+        <button id="refreshBtn" class="icon-button" title="刷新状态">↻</button>
+        <button id="runBtn" class="primary">立即同步</button>
+        <button id="saveBtn" class="primary">保存配置</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <button class="tab active" data-tab="general">基础设置</button>
+        <button class="tab" data-tab="calendar">Google Calendar</button>
+        <button class="tab" data-tab="platforms">平台配置</button>
+        <button class="tab" data-tab="raw">JSON</button>
+      </aside>
+
+      <section class="content">
+        <section class="status-grid" id="statusGrid"></section>
+
+        <form id="general" class="panel active">
+          <h2>基础设置</h2>
+          <div class="form-grid">
+            <label>
+              数据库路径
+              <input data-path="app.database_path" />
+            </label>
+            <label>
+              默认时区
+              <input data-path="app.default_timezone" />
+            </label>
+            <label>
+              向前抓取天数
+              <input type="number" min="1" data-path="app.lookahead_days" />
+            </label>
+            <label>
+              同步间隔分钟
+              <input type="number" min="1" data-path="app.run_interval_minutes" />
+            </label>
+            <label>
+              请求超时秒数
+              <input type="number" min="1" data-path="app.request_timeout_seconds" />
+            </label>
+            <label>
+              User Agent
+              <input data-path="app.user_agent" />
+            </label>
+            <label class="switch-row">
+              <span>后台自动同步</span>
+              <input type="checkbox" data-path="app.auto_sync_enabled" />
+            </label>
+          </div>
+        </form>
+
+        <form id="calendar" class="panel">
+          <h2>Google Calendar</h2>
+          <div class="form-grid">
+            <label class="switch-row">
+              <span>启用日历写入</span>
+              <input type="checkbox" data-path="calendar.enabled" />
+            </label>
+            <label class="switch-row">
+              <span>Dry Run</span>
+              <input type="checkbox" data-path="calendar.dry_run" />
+            </label>
+            <label>
+              Calendar ID
+              <input data-path="calendar.calendar_id" />
+            </label>
+            <label>
+              事件标题前缀
+              <input data-path="calendar.event_prefix" />
+            </label>
+            <label>
+              OAuth 客户端文件
+              <input data-path="calendar.credentials_file" />
+            </label>
+            <label>
+              Token 文件
+              <input data-path="calendar.token_file" />
+            </label>
+            <label>
+              提醒分钟数
+              <input id="reminderMinutes" placeholder="60,1440" />
+            </label>
+          </div>
+
+          <div class="subpanel">
+            <h3>OAuth 凭据</h3>
+            <textarea id="credentialsText" rows="8" placeholder="粘贴 Google OAuth client JSON"></textarea>
+            <div class="inline-actions">
+              <button type="button" id="saveCredentialsBtn">保存 OAuth JSON</button>
+              <button type="button" id="startAuthBtn">打开 Google 授权</button>
+            </div>
+            <p class="hint" id="authHint"></p>
+          </div>
+        </form>
+
+        <section id="platforms" class="panel">
+          <div class="section-title">
+            <h2>平台配置</h2>
+            <button id="addPlatformBtn" type="button">添加平台</button>
+          </div>
+          <div id="platformList" class="platform-list"></div>
+        </section>
+
+        <section id="raw" class="panel">
+          <h2>JSON</h2>
+          <textarea id="rawJson" rows="28" spellcheck="false"></textarea>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
